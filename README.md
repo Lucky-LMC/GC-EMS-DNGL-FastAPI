@@ -1,20 +1,71 @@
-# 电能管理系统（FastAPI 版）
+﻿# GC-EMS-DNGL-FastAPI
 
-面向设备、点位、能耗数据的展示、管理、统计与基础 CRUD 系统。首期使用 FastAPI、SQLAlchemy 和 SQLite 实现设备、点位、能耗数据、模拟数据和首页看板。
+GC-EMS-DNGL-FastAPI 是一个面向能源管理场景的 FastAPI 后端项目，覆盖设备、点位、能耗数据、统计分析、基础参数与系统管理等核心能力。
 
-当前已完成的非数据库侧前端与应用层交付包括：
+## 项目定位
 
-- 登录页和管理端基础壳
-- 首页看板
-- 设备分类页面
-- 设备档案页面
-- 设备点位页面
-- 电量数据分页查询页
+该仓库不仅包含业务代码，还包含一套用于 OpenClaw 接入和调度本系统的项目级 Skill。
+
+也就是说，这个仓库的用途分为两部分：
+
+1. 作为 GC-EMS 系统的后端代码仓库使用。
+2. 作为 OpenClaw 接入 GC-EMS 时的能力仓库使用。
+
+## OpenClaw 接入说明
+
+仓库中已经包含 OpenClaw 对接本系统所需的对应 Skill：
+
+- `.agents/skills/gc-ems-manager`
+
+这个 Skill 的作用是让 OpenClaw 能够围绕 GC-EMS 的业务结构执行查询、统计、分析和管理类任务，并按照约定区分：
+
+- 查询、统计、分析任务：优先走数据库只读查询
+- 新增、修改、删除任务：优先走 REST API
+
+Skill 内还附带了配套参考资料：
+
+- `references/API_DOC.md`
+- `references/DATABASE_DOC.md`
+- `references/TASK_PATTERNS.md`
+
+如果你要把该项目接入 OpenClaw，除了部署系统本身，还应同时保留这套 Skill。
+
+## 仓库结构
+
+```text
+GC-EMS-DNGL-FastAPI/
+  .agents/
+    skills/
+      gc-ems-manager/
+      gc-ems-data-modeling/
+      gc-ems-fastapi-dev/
+      gc-ems-ops/
+      gc-ems-testing/
+      gc-ems-ui-builder/
+  .codex/
+  app/
+  scripts/
+  tests/
+  data/
+  README.md
+  pyproject.toml
+```
 
 说明：
 
-- 当前“能耗数据”页只展示电量数据。
-- 电流、电压、功率、需量的完整采集链路保留到数据库相关开发阶段继续补齐。
+- `gc-ems-manager` 是 OpenClaw 接入本系统时直接对应的 Skill。
+- 其余 `.agents/skills/*` 和 `.codex/*` 是项目协作、开发、测试和实现时使用的配套能力配置。
+
+## 主要功能
+
+当前仓库覆盖的后端能力包括：
+
+- 登录认证与基础用户态接口
+- 首页看板与统计汇总
+- 设备分类、设备档案、设备点位管理
+- 电量能耗数据查询、写入与模拟数据生成
+- 能源费率相关管理
+- 系统管理、标签、空间、消息、监控等扩展模块
 
 ## 本地启动
 
@@ -25,41 +76,35 @@ uv run uvicorn app.main:app --reload
 
 默认地址：
 
-- 系统首页：`http://127.0.0.1:8000`
-- API 文档：`http://127.0.0.1:8000/docs`（仅 `dev/test` 默认开启）
-- 健康检查：`http://127.0.0.1:8000/api/health`
-
-安全说明：
-
-- `.env.example` 不再提供固定 `SECRET_KEY`。
-- `dev` 环境若未设置 `SECRET_KEY`，会使用进程级临时随机密钥。
-- `test` 环境使用测试专用密钥。
-- 非 `dev/test` 环境必须显式提供 `SECRET_KEY` 才能启动。
-
-当前阶段数据库初始化和管理员账号创建流程仍保留在独立初始化链路中，后续再单独收口，不在本轮“数据库之外任务”范围内。
-
-## 功能映射与阶段划分
-
-当前 FastAPI 版本不是对原 `swdt.png` 功能树的完整复刻，而是先落一条可运行的最小闭环。现阶段已经对上的模块主要有：
-
-- 首页：`/api/dashboard/summary`、`/api/statistics/summary`，覆盖总览、趋势、排名、设备状态统计。
-- 设备管理：`/api/equipment-trees`、`/api/equipments`、`/api/tags`，覆盖设备分类、设备档案、设备点位。
-- 建筑用能：`/api/ems-data/electricity`，当前仅覆盖电量数据查询、新增、模拟生成。
-- 基础参数：`/api/energy-rates`，当前仅覆盖能源费率主表和明细。
-- 系统管理：`/api/auth/login`、`/api/auth/me`，当前仅覆盖认证最小集。
-
-按阶段拆分如下：
-
-| 阶段 | 范围 |
-| ---- | ---- |
-| P0 | 当前已实现的首页看板、登录鉴权、设备分类/档案/点位 CRUD、电量数据链路、能源费率维护 |
-| P1 | 补齐区域信息、能源分类、基本电费/电度电费/力调系数、全量监测参数、需量分析、分项能耗、用户/角色管理 |
-| P2 | 扩展运维管理、分布式光伏、节能减排、消息管理、设备健康、系统监控等原功能树剩余模块 |
-
-当前尚未覆盖的重点包括：运维管理全模块、分布式光伏、节能减排、消息管理、设备健康、系统监控，以及基础参数中的外协单位、附加费、能源计划等二级模块。
+- 系统首页：http://127.0.0.1:8000
+- API 文档：http://127.0.0.1:8000/docs
+- 健康检查：http://127.0.0.1:8000/api/health
 
 ## 测试
 
 ```powershell
 uv run pytest
 ```
+
+## 配置说明
+
+仓库中提交的是 `.env.example`，不提交本地 `.env`。
+
+当前 `.gitignore` 已排除以下本地内容：
+
+- `.env`
+- `.venv/`
+- `.pytest_cache/`
+- `data/*.db`
+
+如果你要本地运行，请自行复制 `.env.example` 并按环境填写配置。
+
+## 发布说明
+
+这个公开仓库当前包含两类内容：
+
+- GC-EMS FastAPI 业务代码
+- OpenClaw 接入本系统所需的 Skill 与协作配置
+
+如果你的使用目标只是运行后端代码，可以只关注 `app/`、`scripts/`、`tests/` 和运行配置。
+如果你的使用目标是让 OpenClaw 直接接入 GC-EMS，则应同时关注 `.agents/skills/gc-ems-manager`。
