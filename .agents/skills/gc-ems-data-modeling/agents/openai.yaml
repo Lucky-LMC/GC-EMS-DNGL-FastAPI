@@ -1,0 +1,4 @@
+interface:
+  display_name: "GC EMS Data Modeling"
+  short_description: "Design database models and energy statistics"
+  default_prompt: "Use this skill for schema, SQLAlchemy, MySQL, SQLite, and statistics work."

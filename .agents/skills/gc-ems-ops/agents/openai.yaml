@@ -1,0 +1,4 @@
+interface:
+  display_name: "GC EMS Ops"
+  short_description: "Configure runtime, env, database, and deployment"
+  default_prompt: "Use this skill for uv, environment variables, MySQL, SQLite, Uvicorn, Nginx, and deployment docs."

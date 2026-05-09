@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电能管理系统 - 工业级能耗管控平台</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+  <!-- [VIEW] Login Shell -->
+  <main id="loginView" class="login-shell">
+    <section class="login-panel">
+      <div class="brand-header">
+        <div class="brand-icon">⚡</div>
+        <h1>电能管理系统</h1>
+        <p>系统平台登录中心</p>
+      </div>
+      
+      <form id="loginForm">
+        <div id="loginError" class="error-box hidden"></div>
+        <div class="form-group">
+          <label for="loginUsername">管理账号</label>
+          <input id="loginUsername" name="username" type="text" class="form-control" placeholder="请输入用户名" required autofocus />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">安全凭证</label>
+          <input id="loginPassword" name="password" type="password" class="form-control" placeholder="请输入密码" required />
+        </div>
+        <button class="primary-btn" type="submit">进入系统</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- [VIEW] Application Shell -->
+  <main id="appView" class="app-shell hidden">
+    <!-- Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span class="icon">⚡</span>
+          <div>
+            <b>GC-EMS</b>
+            <span>工业能耗智能管控</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-container">
+        <div class="nav-section">
+          <div class="nav-section-title">核心看板</div>
+          <button class="nav-item active" data-page="dashboard">📊 运行看板</button>
+          <button class="nav-item" data-page="monitoring">📟 实时监测</button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">能效数据</div>
+          <button class="nav-item" data-page="energy">🔌 电量查询</button>
+          <button class="nav-item" data-page="ranking">🏆 能耗排名</button>
+          <button class="nav-item" data-page="demand">📈 需量分析</button>
+          <button class="nav-item" data-page="carbon">🌱 节能减排</button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">资产管理</div>
+          <button class="nav-item" data-page="spaces">📍 区域信息</button>
+          <button class="nav-item" data-page="equipmentTrees">📁 设备分类</button>
+          <button class="nav-item" data-page="equipments">🏗️ 设备档案</button>
+          <button class="nav-item" data-page="tags">🏷️ 设备点位</button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">运行维护</div>
+          <button class="nav-item" data-page="repairs">🛠️ 维修工单</button>
+          <button class="nav-item" data-page="deviceHealth">❤️ 设备健康</button>
+          <button class="nav-item" data-page="messages">🔔 消息管理</button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">系统设置</div>
+          <button class="nav-item" data-page="users">👤 用户管理</button>
+          <button class="nav-item" data-page="roles">🛡️ 角色管理</button>
+          <button class="nav-item" data-page="energyTypes">💡 能源分类</button>
+          <button class="nav-item" data-page="energyRates">💰 能源费率</button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="page-title">
+          <h2 id="viewTitle">首页看板</h2>
+          <p id="viewSubtitle">设备、能耗、监测与运维总览</p>
+        </div>
+        <div class="user-profile">
+          <div class="user-info">
+            <span class="avatar-circle">AD</span>
+            <span id="currentUser">管理员</span>
+          </div>
+          <button id="logoutBtn" class="ghost-btn">退出</button>
+        </div>
+      </header>
+
+      <div class="content-body">
+        <section id="dashboardPage" class="page active"></section>
+        <section id="crudPage" class="page"></section>
+        <section id="summaryPage" class="page"></section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Modal UI -->
+  <div id="modalBackdrop" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">数据编辑</h3>
+        <button id="closeModalBtn" class="icon-btn" style="background:transparent;border:none;font-size:24px;cursor:pointer;">&times;</button>
+      </div>
+      <form id="entityForm" class="modal-body"></form>
+      <div class="modal-footer">
+        <button id="cancelModalBtn" class="ghost-btn">取消</button>
+        <button id="saveEntityBtn" class="primary-btn" style="width:auto;padding:10px 24px;">保存更正</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

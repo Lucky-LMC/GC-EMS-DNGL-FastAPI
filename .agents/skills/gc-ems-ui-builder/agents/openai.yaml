@@ -1,0 +1,4 @@
+interface:
+  display_name: "GC EMS UI Builder"
+  short_description: "Build OpenClaw-oriented EMS data display and CRUD pages"
+  default_prompt: "Use this skill for HTML/CSS/JavaScript management pages, dashboards, CRUD tables, and API integration."

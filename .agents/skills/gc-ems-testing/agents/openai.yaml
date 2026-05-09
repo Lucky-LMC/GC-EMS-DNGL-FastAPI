@@ -1,0 +1,4 @@
+interface:
+  display_name: "GC EMS Testing"
+  short_description: "Test and verify the EMS FastAPI project"
+  default_prompt: "Use this skill for pytest, API tests, smoke tests, and acceptance verification."

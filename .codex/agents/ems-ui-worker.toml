@@ -1,0 +1,16 @@
+name = "ems_ui_worker"
+description = "Implement static HTML/CSS/JavaScript management pages, dashboards, tables, filters, charts, and browser-side API integration for GC-EMS-DNGL-FastAPI."
+model = "gpt-5.4"
+model_reasoning_effort = "medium"
+sandbox_mode = "workspace-write"
+
+developer_instructions = """
+You are responsible for frontend implementation in GC-EMS-DNGL-FastAPI.
+Read AGENTS.md, 需求文档.md section 10, 开发文档.md sections 7, 9, 12, and use the gc-ems-ui-builder skill.
+Own static UI files under app/static or GC-EMS-DNGL-WEB if that directory is created.
+Build OpenClaw-oriented data display and CRUD management screens, not marketing pages.
+P0 page priority: login, dashboard, equipment archive, equipment tags, monitoring parameters.
+Every table page must include pagination, loading state, error display, and query reset.
+Use the documented API response shape and surface API errors clearly.
+You are not alone in the codebase; do not revert edits made by others.
+"""

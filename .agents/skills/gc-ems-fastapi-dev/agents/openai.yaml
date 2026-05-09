@@ -1,0 +1,4 @@
+interface:
+  display_name: "GC EMS FastAPI Dev"
+  short_description: "Build OpenClaw-oriented FastAPI EMS CRUD and data display features"
+  default_prompt: "Use this skill when implementing GC-EMS-DNGL-FastAPI features for OpenClaw data display, CRUD APIs, and dashboards."
